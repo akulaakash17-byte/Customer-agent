@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Customer Support Assistant</title>
+
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #60a5fa;
+      --user: #2563eb;
+      --bot: #1f2937;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .chat-wrapper {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(0,0,0,0.5);
+    }
+
+    flowise-fullchatbot {
+      width: 100%;
+      height: 75vh;
+      display: block;
+    }
+
+    footer {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>🤖 AI Customer Support Assistant</h1>
+    <p>Ask about refund, delivery, or contact support</p>
+
+```
+<div class="chat-wrapper">
+  <flowise-fullchatbot></flowise-fullchatbot>
+</div>
+
+<footer>Powered by Flowise + OpenRouter</footer>
+```
+
+  </div>
+
+  <script type="module">
+    import Chatbot from "https://cdn.jsdelivr.net/npm/flowise-embed/dist/web.js";
+
+    Chatbot.initFull({
+      chatflowid: "ea1d0a15-82ec-40be-8d3b-9409d73625b8",
+      apiHost: "https://cloud.flowiseai.com",
+      theme: {
+        chatWindow: {
+          backgroundColor: "#111827",
+          textColor: "#e5e7eb",
+          botMessage: {
+            backgroundColor: "#1f2937",
+            textColor: "#e5e7eb"
+          },
+          userMessage: {
+            backgroundColor: "#2563eb",
+            textColor: "#ffffff"
+          },
+          textInput: {
+            backgroundColor: "#1f2937",
+            textColor: "#e5e7eb",
+            placeholder: "Type your question...",
+            sendButtonColor: "#60a5fa"
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
